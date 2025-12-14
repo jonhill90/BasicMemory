@@ -22,9 +22,20 @@ cat > /root/.basic-memory/config.json << 'CONFIG'
     "obsidian": "/obsidian-vault"
   },
   "default_project": "obsidian",
-  "default_project_mode": true
+  "default_project_mode": true,
+  "update_permalinks_on_move": true
 }
 CONFIG
+
+# Create ignore file to exclude Templates folder from processing
+cat > /root/.basic-memory/.bmignore << 'IGNORE'
+# Basic Memory Ignore Patterns
+# Exclude template files from permalink processing
+99 - Meta/Templates/
+Templates/
+**/Templates/
+**/Templates/**
+IGNORE
 
 echo "Basic Memory configured for directory: $BASIC_MEMORY_DIR"
 
